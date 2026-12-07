@@ -1,0 +1,75 @@
+from pathlib import Path
+import sys
+import plotly.express as px
+import streamlit as st
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
+from exmarket import loaders
+from exmarket.decision_engine import compute_policy_backtest
+
+st.title("Research evaluation")
+st.write("Four evaluation layers separate predictive performance, model explanation, review-signal discovery, and decision evidence.")
+metrics = loaders.metrics()
+
+st.header("1 · Prediction")
+m1 = metrics.get("module1", {})
+holdout = m1.get("holdout", {})
+a, b, c, d = st.columns(4)
+a.metric("Holdout WAPE", f"{holdout.get('WAPE', '—')}%")
+b.metric("Persistence WAPE", f"{m1.get('persistence_WAPE', '—')}%")
+c.metric("Holdout MAE", holdout.get("MAE", "—"))
+d.metric("Holdout R²", holdout.get("R2", "—"))
+st.write(f"Holdout period: {holdout.get('period', '—')} · {holdout.get('rows', '—')} category-week records across {holdout.get('categories', '—')} categories.")
+st.subheader("Expanding-window folds")
+st.dataframe(loaders.expanding_window_cv(), use_container_width=True, hide_index=True)
+st.subheader("Baseline evaluation")
+st.dataframe(loaders.baselines(), use_container_width=True, hide_index=True)
+
+st.header("2 · Explanation")
+st.write("TreeSHAP attribution summarizes which saved model signals shaped demand predictions.")
+st.dataframe(loaders.shap_driver_groups(), use_container_width=True, hide_index=True)
+importance = loaders.shap_global_importance()
+st.plotly_chart(px.bar(importance.sort_values(importance.columns[-1]), x=importance.columns[-1], y=importance.columns[0], orientation="h", title="Global TreeSHAP feature importance"), use_container_width=True)
+with st.expander("Inspect holdout error records"):
+    st.dataframe(loaders.error_analysis().head(100), use_container_width=True, hide_index=True)
+
+st.header("3 · Gap discovery")
+m2 = metrics.get("module2", {})
+a, b, c, d = st.columns(4)
+a.metric("Usable text reviews", f"{m2.get('usable_text_reviews', 0):,}")
+b.metric("BERT negative labels", f"{m2.get('bert_negative', 0):,}")
+c.metric("BERTopic topics", m2.get("bertopic_topics", "—"))
+d.metric("Topic outlier share", f"{m2.get('bertopic_outlier_share', 0):.1%}")
+st.subheader("Negative review routing")
+buckets = loaders.negative_buckets().loc[lambda d: d.bucket.ne("not_negative")].copy()
+buckets["bucket"] = buckets["bucket"].replace({"product": "product_keyword_matched"})
+st.dataframe(buckets.rename(columns={"bucket": "Negative bucket", "reviews": "Reviews"}), use_container_width=True, hide_index=True)
+st.subheader("Sentiment model evaluation")
+st.dataframe(loaders.sentiment_baselines(), use_container_width=True, hide_index=True)
+gate = m2.get("gate", {})
+st.caption(f"{gate.get('mode', '—').title()} SHAP gate · threshold {gate.get('negative_shap_threshold', '—')} · {gate.get('rows', '—')} rows · {gate.get('candidates', '—')} candidates · {gate.get('quality_candidates', '—')} quality candidates. Review labels and topic clusters are exploratory.")
+st.subheader("Metric redundancy diagnostics")
+st.dataframe(loaders.redundancy(), use_container_width=True, hide_index=True)
+
+st.header("4 · Decision")
+m3 = metrics.get("module3", {})
+a, b, c, d = st.columns(4)
+a.metric("Recommendation rows", m3.get("recommendation_rows", "—"))
+b.metric("PPML categories", m3.get("ppml_categories", "—"))
+c.metric("No reliable sensitivity", m3.get("no_reliable_sensitivity", "—"))
+d.metric("No automatic price change", m3.get("actions", {}).get("No automatic price change", "—"))
+bayes = m3.get("bayesian", {})
+st.caption(f"Bayesian diagnostics · converged: {bayes.get('converged', '—')} · max R-hat: {bayes.get('max_r_hat', '—')} · min bulk ESS: {bayes.get('min_ess_bulk', '—')} · divergences: {bayes.get('divergences', '—')}.")
+st.subheader("Quality-risk assessment")
+st.json(m3.get("quality_risk_assessed", {}), expanded=False)
+st.subheader("Observed directional pricing test")
+st.dataframe(loaders.pricing_backtest(), use_container_width=True, hide_index=True)
+st.write(f"Saved backtest: hit rate {m3.get('backtest', {}).get('hit_rate', '—')}, n={m3.get('backtest', {}).get('n', '—')}, p={m3.get('backtest', {}).get('p_value', '—')}.")
+st.subheader("Regional allocation evaluation")
+st.dataframe(loaders.regional_metrics(), use_container_width=True, hide_index=True)
+st.subheader("Policy scenario comparison")
+st.dataframe(compute_policy_backtest(), use_container_width=True, hide_index=True)
+st.caption("Policy rows are counterfactual scenario replays over saved estimates. They are not historical treatment-effect tests. Historical observed checks above remain the empirical decision evidence.")
+st.subheader("Reported metrics snapshot")
+st.json(metrics, expanded=False)
