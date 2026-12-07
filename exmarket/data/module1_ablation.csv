@@ -1,0 +1,5 @@
+Configuration,Features,Holdout_WMAPE
+Full Model (Momentum + Category + Review + Price),15,31.63
+Without Review Features,12,31.39
+Without Price Features,13,31.45
+Momentum + Category Only,10,31.18
