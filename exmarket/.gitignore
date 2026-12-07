@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+inputs/
+*.pkl
+.DS_Store
