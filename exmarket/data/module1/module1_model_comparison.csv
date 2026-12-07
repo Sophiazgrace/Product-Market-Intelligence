@@ -1,0 +1,17 @@
+fold,role,model,WAPE,RMSE,MAE
+1,tuning,LightGBM (Tweedie),24.49,15.212,6.355
+1,tuning,RandomForest,23.73,14.098,6.158
+1,tuning,XGBoost (Tweedie),28.23,17.89,7.325
+1,tuning,Persistence (units_sold_t),22.09,11.566,5.733
+2,tuning,LightGBM (Tweedie),21.51,11.486,5.495
+2,tuning,RandomForest,22.82,11.794,5.829
+2,tuning,XGBoost (Tweedie),23.48,12.542,5.997
+2,tuning,Persistence (units_sold_t),21.84,10.484,5.577
+3,tuning,LightGBM (Tweedie),28.66,14.169,6.676
+3,tuning,RandomForest,29.58,14.12,6.89
+3,tuning,XGBoost (Tweedie),28.51,13.872,6.64
+3,tuning,Persistence (units_sold_t),31.02,15.482,7.225
+4,hold-out,LightGBM (Tweedie),31.63,15.183,7.627
+4,hold-out,RandomForest,32.15,15.535,7.754
+4,hold-out,XGBoost (Tweedie),31.52,15.205,7.602
+4,hold-out,Persistence (units_sold_t),32.37,15.934,7.806

@@ -1,0 +1,50 @@
+{
+  "headline": "category-week LightGBM (Tweedie) with TreeSHAP",
+  "grain": "category-week",
+  "target": "target_next_week_units",
+  "features": [
+    "category",
+    "units_sold",
+    "lag_1",
+    "lag_2",
+    "lag_4",
+    "lag_8",
+    "rolling_mean_4",
+    "rolling_mean_8",
+    "rolling_std_4",
+    "price_index",
+    "price_vs_ma8",
+    "n_active_products",
+    "rev_count_roll4",
+    "rev_score_roll4",
+    "rev_neg_share_roll4"
+  ],
+  "holdout_rows": 568,
+  "holdout_categories": 71,
+  "holdout_metrics": {
+    "RMSE": 15.183342002263835,
+    "MAE": 7.626898545628287,
+    "WAPE": 31.62562690843092,
+    "R2": 0.8757682941600629
+  },
+  "baselines_and_skill": {
+    "holdout_skill_vs_persistence_%": 2.298638387080121,
+    "holdout_skill_vs_best_baseline_%": 2.298638387080121,
+    "mean_four_fold_skill_vs_best_baseline_%": -0.8579919395914485
+  },
+  "shap_base_value": [
+    1.5648212374181607
+  ],
+  "model_type": "LGBMRegressor",
+  "model_params": {
+    "objective": "tweedie",
+    "tweedie_variance_power": 1.2,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "num_leaves": 7,
+    "learning_rate": 0.03,
+    "n_estimators": 200,
+    "min_child_samples": 50
+  }
+}
