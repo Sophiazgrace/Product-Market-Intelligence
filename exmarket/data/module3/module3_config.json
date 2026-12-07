@@ -1,0 +1,45 @@
+{
+  "pooled_elasticity": {
+    "beta": -0.07441986709319093,
+    "se": 0.30759271466297694,
+    "ci_low": -0.580409882713788,
+    "ci_high": 0.43157014852740616,
+    "n_obs": 3534,
+    "n_cat": 58,
+    "n_units": 101448.0
+  },
+  "analysis_start": "2017-01-02",
+  "last_week": "2018-08-20",
+  "step": 0.05,
+  "backtest_weeks": 16,
+  "backtest_passed": false,
+  "bayesian_hierarchical_available": true,
+  "bayesian_converged": true,
+  "bayesian_error": null,
+  "pricing_framing": "price sensitivity assessment under limited exogenous variation; not price recommendations",
+  "module1_target_offset_days": 7,
+  "quality_median_need_per_1000_units": 3.413551800648575,
+  "price_range_log_p5_p95": [
+    -0.07248225807983788,
+    0.08468270302092196
+  ],
+  "assumptions": [
+    "Module purpose: price sensitivity assessment under limited exogenous variation, not pricing recommendations.",
+    "Elasticities are associations from observational data, not causal effects.",
+    "No cost/margin data: effects are revenue, not profit.",
+    "Price index compares each product with its own median price (mix-free), computed from sold units only.",
+    "Bayesian category slopes use Negative Binomial likelihood with partial pooling.",
+    "Posterior intervals are conditional on observed transaction-price weeks and are not causal effects.",
+    "No automatic price changes are recommended; any price intervention requires a randomized A/B test."
+  ],
+  "random_effects_mean_elasticity": {
+    "mean": -0.133228504651785,
+    "se": 0.1715372589220612,
+    "ci_low": -0.4154072955785757,
+    "ci_high": 0.14895028627500564,
+    "tau2": 0.2080994567341407,
+    "n_categories": 42
+  },
+  "n_categories_quality_assessed": 3,
+  "n_guardrail_fired": 58
+}

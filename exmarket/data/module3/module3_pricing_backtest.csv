@@ -1,0 +1,3 @@
+subset,n,hit_rate,p_value
+all price moves (per-category / pooled beta),306,0.513,0.3446
+only categories with a significant train elasticity,0,,
