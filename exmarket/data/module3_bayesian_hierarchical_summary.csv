@@ -1,0 +1,2 @@
+bayes_population_mean,bayes_population_ci_low,bayes_population_ci_high,bayes_between_category_sd,bayes_nb_alpha_mean,max_rhat,min_ess_bulk,n_divergences,converged,n_categories,n_observations,price_index_sd,model
+-0.042446641152428785,-0.4824536051134697,0.4075319069064523,1.4880733078675246,11.984801864849967,1.0,963.0,0,True,58,3534,0.08402156891515493,Hierarchical Negative Binomial log-link; category-varying price slopes; month effects; lagged demand
