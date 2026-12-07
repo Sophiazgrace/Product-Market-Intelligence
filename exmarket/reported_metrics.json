@@ -1,0 +1,107 @@
+{
+  "module1": {
+    "holdout": {
+      "period": "2018-06-25 to 2018-08-13",
+      "rows": 568,
+      "categories": 71,
+      "WAPE": 31.63,
+      "RMSE": 15.18,
+      "MAE": 7.63,
+      "R2": 0.876
+    },
+    "persistence_WAPE": 32.37,
+    "skill_vs_persistence_pct": 2.3,
+    "cv_fold_skill_pct": [
+      -10.9,
+      -2.5,
+      7.6,
+      2.3
+    ],
+    "cv_mean_skill_pct": -0.9,
+    "shap_group_importance_pct": {
+      "Demand momentum": 80.19,
+      "Category identity": 12.06,
+      "Review signals": 7.4,
+      "Price": 0.36
+    }
+  },
+  "module2": {
+    "usable_text_reviews": 37778,
+    "bert_negative": 12030,
+    "negative_buckets": {
+      "logistics": 4578,
+      "unclassified_negative": 4271,
+      "product_keyword_matched": 3181
+    },
+    "bertopic_topics": 46,
+    "bertopic_outlier_share": 0.471,
+    "bert_test_accuracy": 0.867,
+    "bert_macro_f1": 0.664,
+    "bert_auc": 0.956,
+    "tfidf_logreg": {
+      "accuracy": 0.806,
+      "macro_f1": 0.663,
+      "auc": 0.94
+    },
+    "tfidf_xgboost": {
+      "accuracy": 0.85,
+      "macro_f1": 0.601,
+      "auc": 0.94
+    },
+    "gate": {
+      "mode": "strict",
+      "negative_shap_threshold": -0.02,
+      "rows": 9,
+      "candidates": 0,
+      "quality_candidates": 0
+    }
+  },
+  "module3": {
+    "recommendation_rows": 58,
+    "ppml_categories": 42,
+    "no_reliable_sensitivity": 41,
+    "inelastic": 1,
+    "actions": {
+      "No automatic price change": 58
+    },
+    "quality_risk_assessed": {
+      "not_assessed": 55,
+      "high": 2,
+      "lower": 1
+    },
+    "bayesian": {
+      "converged": true,
+      "max_r_hat": 1.0,
+      "min_ess_bulk": 963,
+      "divergences": 0
+    },
+    "pooled_elasticity": {
+      "beta": -0.07441986709319093,
+      "se": 0.30759271466297694,
+      "ci_low": -0.580409882713788,
+      "ci_high": 0.43157014852740616,
+      "n_obs": 3534,
+      "n_cat": 58,
+      "n_units": 101448.0
+    },
+    "random_effects_mean": {
+      "mean": -0.133228504651785,
+      "se": 0.1715372589220612,
+      "ci_low": -0.4154072955785757,
+      "ci_high": 0.14895028627500564,
+      "tau2": 0.2080994567341407,
+      "n_categories": 42
+    },
+    "backtest": {
+      "hit_rate": 0.513,
+      "n": 306,
+      "p_value": 0.3446
+    },
+    "regional_weekly_WAPE": {
+      "model": 52.52,
+      "persistence": 61.16,
+      "ma4": 55.27,
+      "category_actual_x_share": 42.36
+    }
+  }
+}
